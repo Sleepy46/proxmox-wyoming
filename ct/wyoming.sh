@@ -12,8 +12,8 @@ source <(curl -fsSL "https://raw.githubusercontent.com/community-scripts/core/ma
 APP="Wyoming"
 var_tags="${var_tags:-voice;homeassistant}"
 var_cpu="${var_cpu:-4}"
-var_ram="${var_ram:-3072}"
-var_disk="${var_disk:-8}"
+var_ram="${var_ram:-2048}"
+var_disk="${var_disk:-6}"
 var_os="${var_os:-debian}"
 var_version="${var_version:-12}"
 var_unprivileged="${var_unprivileged:-1}"
@@ -33,10 +33,10 @@ function update_script() {
   fi
 
   msg_info "Updating ${APP}"
-  for svc in faster-whisper piper openwakeword; do
+  for svc in faster-whisper piper; do
     /opt/wyoming/$svc/bin/pip install --quiet --upgrade "wyoming-$svc"
   done
-  systemctl restart wyoming-whisper wyoming-piper wyoming-openwakeword
+  systemctl restart wyoming-whisper wyoming-piper
   msg_ok "Updated ${APP}"
   exit
 }
@@ -48,6 +48,5 @@ description
 msg_ok "Completed successfully!\n"
 echo -e "${CREATING}${GN}${APP} setup has been successfully initialized!${CL}"
 echo -e "${INFO}${YW} Wyoming-Ports in Home Assistant eintragen:${CL}"
-echo -e "${TAB}${GATEWAY}${BGN}Whisper:      ${IP}:10300${CL}"
-echo -e "${TAB}${GATEWAY}${BGN}Piper:        ${IP}:10200${CL}"
-echo -e "${TAB}${GATEWAY}${BGN}openWakeWord: ${IP}:10400${CL}"
+echo -e "${TAB}${GATEWAY}${BGN}Whisper: ${IP}:10300${CL}"
+echo -e "${TAB}${GATEWAY}${BGN}Piper:   ${IP}:10200${CL}"
